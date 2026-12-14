@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ongoing Teaching Practices Inventory</title>
+<style>
+  :root{
+    --navy:#183b5b; --blue:#1769aa; --blue-light:#eaf4fb; --teal:#16736d;
+    --teal-light:#e9f6f3; --gold:#8b5f00; --gold-light:#fff7df;
+    --red:#a22626; --gray-900:#24313d; --gray-700:#4f5d68; --gray-500:#6e7d88;
+    --gray-300:#c7d0d6; --gray-200:#dfe6ea; --gray-100:#f4f7f8; --white:#fff;
+    --focus:#005fcc; --shadow:0 3px 12px rgba(20,48,70,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--gray-100);color:var(--gray-900);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55}
+  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;overflow:visible;z-index:1000;padding:10px 14px;background:#fff;color:var(--navy);border:3px solid var(--focus);border-radius:5px;font-weight:700}
+  header{background:var(--navy);color:#fff;padding:34px 20px 30px;border-bottom:6px solid #3b9ab1}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:#bfe5eb;margin:0 0 7px}
+  h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+  h2{font-size:1.45rem;line-height:1.25;margin:0;color:var(--navy)}
+  h3{font-size:1.1rem;line-height:1.3;margin:0 0 12px;color:var(--navy)}
+  p{margin:0 0 13px}
+  main{max-width:1120px;margin:26px auto 110px;padding:0 20px}
+  .intro,.panel,details{background:#fff;border:1px solid var(--gray-200);border-radius:8px;box-shadow:var(--shadow)}
+  .intro{padding:23px 25px;margin-bottom:22px}
+  .intro p:last-child{margin-bottom:0}
+  .callout{margin-top:16px;background:var(--blue-light);border-left:5px solid var(--blue);padding:12px 15px;border-radius:3px}
+  .status{font-weight:700;font-size:.94rem;color:var(--teal);min-height:1.5em;margin:13px 0 0}
+  .panel{padding:25px;margin:20px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .full{grid-column:1/-1}
+  label{display:block;font-weight:700;margin-bottom:6px;color:var(--gray-900)}
+  .hint{font-size:.92rem;color:var(--gray-700);margin:-2px 0 8px}
+  .required{color:var(--red)}
+  input[type="text"],select,textarea{
+    width:100%;font:inherit;color:var(--gray-900);border:1.5px solid #7a8994;border-radius:5px;
+    padding:10px 11px;background:#fff
+  }
+  textarea{min-height:94px;resize:vertical}
+  input:focus,select:focus,textarea:focus,button:focus,summary:focus,input[type="checkbox"]:focus{
+    outline:3px solid var(--focus);outline-offset:2px
+  }
+  details{margin:19px 0;overflow:hidden}
+  summary{cursor:pointer;padding:17px 19px;font-weight:700;font-size:1.17rem;color:var(--navy);background:#fff}
+  summary::marker{color:var(--blue)}
+  .details-content{padding:2px 19px 21px;border-top:1px solid var(--gray-200)}
+  .details-intro{color:var(--gray-700);margin:16px 0}
+  .columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  fieldset{margin:0;border:1px solid var(--gray-300);border-radius:7px;padding:15px;background:#fff}
+  legend{font-weight:700;color:var(--navy);padding:0 6px}
+  .strengths{border-top:5px solid var(--teal)}
+  .conditions{border-top:5px solid var(--gold)}
+  .questions{border-top:5px solid var(--blue)}
+  .check-item{display:flex;gap:9px;align-items:flex-start;margin:10px 0}
+  .check-item input{margin-top:5px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--blue)}
+  .check-item label{font-weight:400;margin:0;cursor:pointer}
+  .note-box{margin-top:17px;padding-top:16px;border-top:1px solid var(--gray-200)}
+  .note-box textarea{min-height:78px}
+  .optional{font-weight:400;color:var(--gray-700)}
+  .summary-heading{margin:5px 0 8px}
+  #summary{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:26px;margin:20px 0}
+  .summary-meta{background:var(--gray-100);padding:13px 15px;border-radius:5px;margin:15px 0 20px}
+  .summary-section{margin:23px 0}
+  .summary-section h3{border-bottom:2px solid var(--gray-200);padding-bottom:6px}
+  .summary-category{margin:16px 0 0}
+  .summary-category h4{font-size:1rem;margin:0 0 5px;color:var(--gray-900)}
+  .summary-category ul{margin:5px 0 0;padding-left:23px}
+  .summary-category li{margin:4px 0}
+  .summary-note{background:#f8fafb;padding:10px 12px;border-left:4px solid #9aacb8;margin-top:8px;white-space:pre-wrap}
+  .empty{color:var(--gray-700);font-style:italic}
+  .action-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--gray-300);box-shadow:0 -3px 12px rgba(20,48,70,.11);z-index:20}
+  .action-inner{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+  .button-group{display:flex;gap:9px;flex-wrap:wrap}
+  button,.file-label{appearance:none;border:2px solid var(--blue);border-radius:5px;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:9px 12px;cursor:pointer;display:inline-block}
+  button:hover,.file-label:hover{background:var(--blue-light)}
+  button.primary{background:var(--blue);color:#fff}
+  button.primary:hover{background:#0d568e}
+  button.danger{border-color:var(--red);color:var(--red)}
+  button.danger:hover{background:#fff1f1}
+  #restoreFile{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .print-title{display:none}
+  @media (max-width:760px){
+    h1{font-size:1.65rem}.grid,.columns{grid-template-columns:1fr}.full{grid-column:auto}
+    main{padding:0 13px}.intro,.panel{padding:19px}.details-content{padding:2px 14px 18px}
+    .action-inner{padding:10px 13px}
+  }
+  @media print{
+    @page{margin:.55in}
+    body{background:#fff;font-size:11pt;line-height:1.4}
+    header,.intro,#context-panel,.activity-panel,.action-bar,.screen-only,.skip-link{display:none!important}
+    main{max-width:none;margin:0;padding:0}
+    #summary{display:block!important;border:0;box-shadow:none;padding:0;margin:0}
+    .print-title{display:block;margin:0 0 5px;color:#000;font-size:18pt}
+    .summary-section{break-inside:avoid;page-break-inside:avoid;margin:16px 0}
+    .summary-meta{background:#f1f1f1}
+    .summary-note{background:#f7f7f7}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#inventory-form">Skip to inventory form</a>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Creating Supportive Learning Environments · Silver Medallion 3</p>
+    <h1>Ongoing Teaching Practices Inventory</h1>
+    <p>Explore how learners experience participation, practice, feedback, guidance, and pathways to appropriate support throughout a learning experience.</p>
+  </div>
+</header>
+
+<main id="inventory-form">
+  <section class="intro" aria-labelledby="purpose-heading">
+    <h2 id="purpose-heading">Purpose and instructions</h2>
+    <p>Select one <strong>classroom, laboratory, simulation, clinical, or online learning environment</strong> that you currently teach or expect to teach again soon. Review the statements in each section and select only those that are meaningful in your context.</p>
+    <p>You do not need to respond to every statement. Use the optional notes to capture examples, constraints, or questions you want to revisit. This inventory is intended to help you notice patterns—not to score your teaching or evaluate every practice you use.</p>
+    <div class="callout"><strong>Before you begin:</strong> Consider keeping your Blueprint Parts 1 and 2 available. The observations you identify here will help you select a focused practice to explore in the Reflect activity and strengthen in Blueprint Part 3.</div>
+    <p id="saveStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="context-panel" class="panel" aria-labelledby="context-heading">
+    <h2 id="context-heading">Teaching context</h2>
+    <p class="hint">Briefly identify the learning experience you are considering.</p>
+    <div class="grid">
+      <div>
+        <label for="environment">Primary teaching environment <span class="required">*</span></label>
+        <select id="environment" data-field>
+          <option value="">Select one</option>
+          <option>Classroom or course setting</option>
+          <option>Laboratory</option>
+          <option>Simulation</option>
+          <option>Clinical setting</option>
+          <option>Online learning environment</option>
+          <option>Combination or other setting</option>
+        </select>
+      </div>
+      <div>
+        <label for="modality">Primary modality <span class="required">*</span></label>
+        <select id="modality" data-field>
+          <option value="">Select one</option>
+          <option>In person</option>
+          <option>Online</option>
+          <option>Hybrid</option>
+          <option>Combination or varies by activity</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="experience">Course, rotation, session, or learning experience <span class="required">*</span></label>
+        <input id="experience" type="text" data-field placeholder="Example: Weekly clinical shifts in an adult health rotation">
+      </div>
+      <div class="full">
+        <label for="timepoint">Typical point in the experience being considered <span class="optional">(optional)</span></label>
+        <input id="timepoint" type="text" data-field placeholder="Example: Weekly class meetings, skills-practice sessions, online modules, or simulation debriefs">
+      </div>
+    </div>
+  </section>
+
+  <section class="activity-panel screen-only" aria-label="Inventory review areas">
+    <details open>
+      <summary>1. Participation and Engagement</summary>
+      <div class="details-content">
+        <p class="details-intro">Consider whether learners have clear, feasible ways to engage with learning throughout the experience.</p>
+        <div class="columns">
+          <fieldset class="strengths">
+            <legend>Strengths to preserve</legend>
+            <div class="check-item"><input type="checkbox" id="p-s1" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="Learners understand why participation, discussion, practice, or interaction matters."><label for="p-s1">Learners understand why participation, discussion, practice, or interaction matters.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-s2" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="Learners have regular opportunities to explain their thinking, ask questions, or contribute."><label for="p-s2">Learners have regular opportunities to explain their thinking, ask questions, or contribute.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-s3" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="Participation expectations are appropriate to the setting and learning goals."><label for="p-s3">Participation expectations are appropriate to the setting and learning goals.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-s4" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="Activities encourage learners to apply knowledge, skills, or professional judgment."><label for="p-s4">Activities encourage learners to apply knowledge, skills, or professional judgment.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-s5" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="More than a small group of learners has meaningful ways to participate."><label for="p-s5">More than a small group of learners has meaningful ways to participate.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-s6" data-category="Participation and Engagement" data-type="Strengths to preserve" data-label="Learners have opportunities to learn with or from peers, team members, or colleagues when appropriate."><label for="p-s6">Learners have opportunities to learn with or from peers, team members, or colleagues when appropriate.</label></div>
+          </fieldset>
+          <fieldset class="conditions">
+            <legend>Conditions to examine or improve</legend>
+            <div class="check-item"><input type="checkbox" id="p-c1" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Learners may be unclear about how or when they are expected to participate."><label for="p-c1">Learners may be unclear about how or when they are expected to participate.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-c2" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Participation may be concentrated among only some learners."><label for="p-c2">Participation may be concentrated among only some learners.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-c3" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Learners may have few opportunities to apply learning before being evaluated."><label for="p-c3">Learners may have few opportunities to apply learning before being evaluated.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-c4" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Activities may not clearly connect to learning goals or professional practice."><label for="p-c4">Activities may not clearly connect to learning goals or professional practice.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-c5" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Time, group size, workflow, technology, or other constraints may limit meaningful participation."><label for="p-c5">Time, group size, workflow, technology, or other constraints may limit meaningful participation.</label></div>
+            <div class="check-item"><input type="checkbox" id="p-c6" data-category="Participation and Engagement" data-type="Conditions to examine or improve" data-label="Learners may need more structured ways to prepare for or contribute to activities."><label for="p-c6">Learners may need more structured ways to prepare for or contribute to activities.</label></div>
+          </fieldset>
+        </div>
+        <div class="note-box">
+          <label for="note-participation">Optional note: What do learners currently have opportunities to do—not only hear or observe—during this experience?</label>
+          <textarea id="note-participation" data-field></textarea>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>2. Practice, Application, and Productive Challenge</summary>
+      <div class="details-content">
+        <p class="details-intro">Consider whether learners can practice, make decisions, receive guidance, and build capability over time.</p>
+        <div class="columns">
+          <fieldset class="strengths">
+            <legend>Strengths to preserve</legend>
+            <div class="check-item"><input type="checkbox" id="a-s1" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="Learners have repeated opportunities to practice important knowledge, skills, reasoning, or communication."><label for="a-s1">Learners have repeated opportunities to practice important knowledge, skills, reasoning, or communication.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-s2" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="Learning activities build from foundational work toward more complex application."><label for="a-s2">Learning activities build from foundational work toward more complex application.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-s3" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="Learners can apply learning to realistic cases, patient-care decisions, problems, skills, or professional situations."><label for="a-s3">Learners can apply learning to realistic cases, patient-care decisions, problems, skills, or professional situations.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-s4" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="The level of challenge is appropriate to learners’ current stage of development."><label for="a-s4">The level of challenge is appropriate to learners’ current stage of development.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-s5" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="Learners can observe examples, attempt tasks, and improve through additional practice."><label for="a-s5">Learners can observe examples, attempt tasks, and improve through additional practice.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-s6" data-category="Practice, Application, and Productive Challenge" data-type="Strengths to preserve" data-label="Faculty adjust guidance or challenge when learners need more structure or greater independence."><label for="a-s6">Faculty adjust guidance or challenge when learners need more structure or greater independence.</label></div>
+          </fieldset>
+          <fieldset class="conditions">
+            <legend>Conditions to examine or improve</legend>
+            <div class="check-item"><input type="checkbox" id="a-c1" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="Learners may have limited chances to practice before a high-stakes assessment or performance expectation."><label for="a-c1">Learners may have limited chances to practice before a high-stakes assessment or performance expectation.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-c2" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="The pace, complexity, or level of independence expected may be unclear or mismatched to learner readiness."><label for="a-c2">The pace, complexity, or level of independence expected may be unclear or mismatched to learner readiness.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-c3" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="Learners may not understand what successful performance looks like."><label for="a-c3">Learners may not understand what successful performance looks like.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-c4" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="Learners may need more opportunities to connect concepts with practical decisions or professional responsibilities."><label for="a-c4">Learners may need more opportunities to connect concepts with practical decisions or professional responsibilities.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-c5" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="Learners may receive guidance only after difficulties have become significant."><label for="a-c5">Learners may receive guidance only after difficulties have become significant.</label></div>
+            <div class="check-item"><input type="checkbox" id="a-c6" data-category="Practice, Application, and Productive Challenge" data-type="Conditions to examine or improve" data-label="Constraints such as clinical workflow, equipment, time, or staffing may limit practice opportunities."><label for="a-c6">Constraints such as clinical workflow, equipment, time, or staffing may limit practice opportunities.</label></div>
+          </fieldset>
+        </div>
+        <div class="note-box">
+          <label for="note-application">Optional note: Where might learners benefit from another opportunity to practice, apply, or refine their learning?</label>
+          <textarea id="note-application" data-field></textarea>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>3. Feedback, Coaching, and Response to Mistakes</summary>
+      <div class="details-content">
+        <p class="details-intro">Consider how learners receive guidance and use it to improve.</p>
+        <div class="columns">
+          <fieldset class="strengths">
+            <legend>Strengths to preserve</legend>
+            <div class="check-item"><input type="checkbox" id="f-s1" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Learners receive feedback or coaching during learning, not only at the end."><label for="f-s1">Learners receive feedback or coaching during learning, not only at the end.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-s2" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Feedback is connected to clear expectations, criteria, or examples of effective performance."><label for="f-s2">Feedback is connected to clear expectations, criteria, or examples of effective performance.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-s3" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Faculty feedback identifies a useful next step learners can take."><label for="f-s3">Faculty feedback identifies a useful next step learners can take.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-s4" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Learners have an opportunity to apply feedback, adjust, and try again when appropriate."><label for="f-s4">Learners have an opportunity to apply feedback, adjust, and try again when appropriate.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-s5" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Questions, incomplete answers, uncertainty, and mistakes are addressed constructively."><label for="f-s5">Questions, incomplete answers, uncertainty, and mistakes are addressed constructively.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-s6" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Strengths to preserve" data-label="Appropriate academic, professional, patient-care, and safety standards remain clear."><label for="f-s6">Appropriate academic, professional, patient-care, and safety standards remain clear.</label></div>
+          </fieldset>
+          <fieldset class="conditions">
+            <legend>Conditions to examine or improve</legend>
+            <div class="check-item"><input type="checkbox" id="f-c1" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="Learners may receive feedback too late to use it effectively."><label for="f-c1">Learners may receive feedback too late to use it effectively.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-c2" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="Feedback may be too general, inconsistent, or disconnected from clear expectations."><label for="f-c2">Feedback may be too general, inconsistent, or disconnected from clear expectations.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-c3" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="Learners may not know how to act on feedback."><label for="f-c3">Learners may not know how to act on feedback.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-c4" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="Learners may have limited opportunities to practice again after receiving guidance."><label for="f-c4">Learners may have limited opportunities to practice again after receiving guidance.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-c5" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="Learners may hesitate to acknowledge uncertainty or mistakes."><label for="f-c5">Learners may hesitate to acknowledge uncertainty or mistakes.</label></div>
+            <div class="check-item"><input type="checkbox" id="f-c6" data-category="Feedback, Coaching, and Response to Mistakes" data-type="Conditions to examine or improve" data-label="The response to errors may focus primarily on correction without helping learners understand how to improve."><label for="f-c6">The response to errors may focus primarily on correction without helping learners understand how to improve.</label></div>
+          </fieldset>
+        </div>
+        <div class="note-box">
+          <label for="note-feedback">Optional note: What typically happens after a learner gives an incomplete answer, makes an error, or asks for help?</label>
+          <textarea id="note-feedback" data-field></textarea>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>4. Faculty Presence, Communication, and Guidance</summary>
+      <div class="details-content">
+        <p class="details-intro">Consider how learners experience ongoing faculty availability, clarity, and responsiveness.</p>
+        <div class="columns">
+          <fieldset class="strengths">
+            <legend>Strengths to preserve</legend>
+            <div class="check-item"><input type="checkbox" id="g-s1" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Learners know how and when they can ask questions or seek clarification."><label for="g-s1">Learners know how and when they can ask questions or seek clarification.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-s2" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Faculty communication helps learners understand priorities, next steps, and changing expectations."><label for="g-s2">Faculty communication helps learners understand priorities, next steps, and changing expectations.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-s3" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Faculty are visible and responsive in ways appropriate to the setting."><label for="g-s3">Faculty are visible and responsive in ways appropriate to the setting.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-s4" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Learners receive follow-up when common questions, misunderstandings, or challenges arise."><label for="g-s4">Learners receive follow-up when common questions, misunderstandings, or challenges arise.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-s5" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Faculty communicate consistently across learning activities, instructors, clinical sites, or online spaces."><label for="g-s5">Faculty communicate consistently across learning activities, instructors, clinical sites, or online spaces.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-s6" data-category="Faculty Presence, Communication, and Guidance" data-type="Strengths to preserve" data-label="Learners receive guidance that supports increasing responsibility for their own learning."><label for="g-s6">Learners receive guidance that supports increasing responsibility for their own learning.</label></div>
+          </fieldset>
+          <fieldset class="conditions">
+            <legend>Conditions to examine or improve</legend>
+            <div class="check-item"><input type="checkbox" id="g-c1" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Learners may be uncertain about where to seek guidance or how quickly to expect a response."><label for="g-c1">Learners may be uncertain about where to seek guidance or how quickly to expect a response.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-c2" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Important updates, instructions, or clarifications may be difficult to locate."><label for="g-c2">Important updates, instructions, or clarifications may be difficult to locate.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-c3" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Communication may vary across faculty, sites, activities, or online locations."><label for="g-c3">Communication may vary across faculty, sites, activities, or online locations.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-c4" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Learners may not receive sufficient follow-up after questions, feedback, or performance concerns."><label for="g-c4">Learners may not receive sufficient follow-up after questions, feedback, or performance concerns.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-c5" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Faculty presence may be difficult for learners to recognize in an online, large-group, or distributed setting."><label for="g-c5">Faculty presence may be difficult for learners to recognize in an online, large-group, or distributed setting.</label></div>
+            <div class="check-item"><input type="checkbox" id="g-c6" data-category="Faculty Presence, Communication, and Guidance" data-type="Conditions to examine or improve" data-label="Learners may need clearer guidance about when to work independently and when to seek assistance."><label for="g-c6">Learners may need clearer guidance about when to work independently and when to seek assistance.</label></div>
+          </fieldset>
+        </div>
+        <div class="note-box">
+          <label for="note-guidance">Optional note: How do learners know that guidance is available, and what should they do when they need it?</label>
+          <textarea id="note-guidance" data-field></textarea>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>5. Support Pathways and Appropriate Referral</summary>
+      <div class="details-content">
+        <p class="details-intro">Consider how learners learn about relevant support and how faculty can connect them appropriately when a need extends beyond the teaching role.</p>
+        <div class="columns">
+          <fieldset class="strengths">
+            <legend>Strengths to preserve</legend>
+            <div class="check-item"><input type="checkbox" id="r-s1" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Learners can identify relevant academic, learning, technology, advising, well-being, professional, or other support resources."><label for="r-s1">Learners can identify relevant academic, learning, technology, advising, well-being, professional, or other support resources.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-s2" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Support resources are communicated at points when learners are likely to need them."><label for="r-s2">Support resources are communicated at points when learners are likely to need them.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-s3" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Faculty use language that normalizes appropriate help-seeking."><label for="r-s3">Faculty use language that normalizes appropriate help-seeking.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-s4" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Faculty know the appropriate next step when a learner’s need extends beyond the teaching role."><label for="r-s4">Faculty know the appropriate next step when a learner’s need extends beyond the teaching role.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-s5" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Learners receive specific guidance about how to access relevant support when appropriate."><label for="r-s5">Learners receive specific guidance about how to access relevant support when appropriate.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-s6" data-category="Support Pathways and Appropriate Referral" data-type="Strengths to preserve" data-label="Support information is available in a consistent, easy-to-find location."><label for="r-s6">Support information is available in a consistent, easy-to-find location.</label></div>
+          </fieldset>
+          <fieldset class="conditions">
+            <legend>Conditions to examine or improve</legend>
+            <div class="check-item"><input type="checkbox" id="r-c1" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Learners may not know what support resources are available or which resource fits their need."><label for="r-c1">Learners may not know what support resources are available or which resource fits their need.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-c2" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Resource information may be difficult to find, overly general, or shared only once."><label for="r-c2">Resource information may be difficult to find, overly general, or shared only once.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-c3" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Learners may be hesitant to seek help because the process or purpose of support is unclear."><label for="r-c3">Learners may be hesitant to seek help because the process or purpose of support is unclear.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-c4" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Faculty may need clearer information about institutional support pathways or referral procedures."><label for="r-c4">Faculty may need clearer information about institutional support pathways or referral procedures.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-c5" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Learners may need more guidance about when and how to seek help beyond the learning environment."><label for="r-c5">Learners may need more guidance about when and how to seek help beyond the learning environment.</label></div>
+            <div class="check-item"><input type="checkbox" id="r-c6" data-category="Support Pathways and Appropriate Referral" data-type="Conditions to examine or improve" data-label="Support communication may need to be better coordinated across faculty, staff, clinical sites, or program areas."><label for="r-c6">Support communication may need to be better coordinated across faculty, staff, clinical sites, or program areas.</label></div>
+          </fieldset>
+        </div>
+        <div class="note-box">
+          <label for="note-referral">Optional note: What support pathway should be more visible or easier for learners to use?</label>
+          <textarea id="note-referral" data-field></textarea>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel screen-only" aria-labelledby="focus-heading">
+    <h2 id="focus-heading">Potential Blueprint focus <span class="optional">(optional)</span></h2>
+    <p class="hint">These brief responses can help you begin narrowing your focus. You will make the formal decision in the Reflect activity and Blueprint Part 3.</p>
+    <div class="grid">
+      <div class="full">
+        <label for="potential-practice">One ongoing teaching practice I may want to strengthen is:</label>
+        <textarea id="potential-practice" data-field></textarea>
+      </div>
+      <div class="full">
+        <label for="potential-benefit">This practice could help learners by:</label>
+        <textarea id="potential-benefit" data-field></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="summary-heading">
+    <h2 id="summary-heading" class="summary-heading screen-only">Your Ongoing Teaching Practices Summary</h2>
+    <div id="summary">
+      <h2 class="print-title">Ongoing Teaching Practices Inventory</h2>
+      <p class="print-title">Creating Supportive Learning Environments · Silver Medallion 3</p>
+      <div id="summaryContent" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<div class="action-bar screen-only">
+  <div class="action-inner">
+    <strong>Save your work before leaving this page.</strong>
+    <div class="button-group">
+      <button type="button" id="backupBtn">Download Backup</button>
+      <label for="restoreFile" class="file-label">Restore Backup</label>
+      <input type="file" id="restoreFile" accept=".json,application/json">
+      <button type="button" class="primary" id="printBtn">Print / Save as PDF</button>
+      <button type="button" class="danger" id="clearBtn">Clear Responses</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const storageKey = 'sle_ongoing_teaching_practices_inventory_v1';
+  const categoryNotes = {
+    'Participation and Engagement':'note-participation',
+    'Practice, Application, and Productive Challenge':'note-application',
+    'Feedback, Coaching, and Response to Mistakes':'note-feedback',
+    'Faculty Presence, Communication, and Guidance':'note-guidance',
+    'Support Pathways and Appropriate Referral':'note-referral'
+  };
+  const categories = Object.keys(categoryNotes);
+  const status = document.getElementById('saveStatus');
+
+  function value(id){ return document.getElementById(id)?.value.trim() || ''; }
+  function esc(text){
+    const d=document.createElement('div'); d.textContent=text; return d.innerHTML;
+  }
+  function getData(){
+    const fields={};
+    document.querySelectorAll('[data-field]').forEach(el => fields[el.id]=el.value);
+    const checks={};
+    document.querySelectorAll('input[type="checkbox"][data-label]').forEach(el => checks[el.id]=el.checked);
+    return {fields,checks};
+  }
+  function applyData(data){
+    if(!data) return;
+    Object.entries(data.fields || {}).forEach(([id,val]) => {
+      const el=document.getElementById(id); if(el) el.value=val;
+    });
+    Object.entries(data.checks || {}).forEach(([id,val]) => {
+      const el=document.getElementById(id); if(el) el.checked=!!val;
+    });
+    updateSummary();
+  }
+  function save(announce=true){
+    localStorage.setItem(storageKey,JSON.stringify(getData()));
+    if(announce){
+      status.textContent='Progress saved in this browser.';
+      window.setTimeout(()=>{if(status.textContent==='Progress saved in this browser.') status.textContent='';},3000);
+    }
+  }
+  function selected(category,type){
+    return [...document.querySelectorAll(`input[type="checkbox"][data-category="${CSS.escape(category)}"][data-type="${CSS.escape(type)}"]:checked`)]
+      .map(el=>el.dataset.label);
+  }
+  function list(items){
+    return items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="empty">No items selected.</p>';
+  }
+  function categoryBlock(category){
+    const strengths=selected(category,'Strengths to preserve');
+    const conditions=selected(category,'Conditions to examine or improve');
+    const note=value(categoryNotes[category]);
+    if(!strengths.length && !conditions.length && !note) return '';
+    return `<div class="summary-category"><h4>${esc(category)}</h4>
+      ${strengths.length ? `<p><strong>Strengths to preserve</strong></p>${list(strengths)}` : ''}
+      ${conditions.length ? `<p><strong>Conditions to examine or improve</strong></p>${list(conditions)}` : ''}
+      ${note ? `<p class="summary-note"><strong>Note:</strong> ${esc(note)}</p>` : ''}
+    </div>`;
+  }
+  function updateSummary(){
+    const environment=value('environment'), modality=value('modality'), experience=value('experience'), timepoint=value('timepoint');
+    const strengthBlocks=categories.map(c=>categoryBlock(c)).filter(Boolean).join('');
+    const allStrengths=categories.flatMap(c=>selected(c,'Strengths to preserve'));
+    const allConditions=categories.flatMap(c=>selected(c,'Conditions to examine or improve'));
+    const potential=value('potential-practice'), benefit=value('potential-benefit');
+
+    document.getElementById('summaryContent').innerHTML = `
+      <div class="summary-section">
+        <h3>Teaching context</h3>
+        <div class="summary-meta">
+          <p><strong>Primary teaching environment:</strong> ${environment ? esc(environment) : '<span class="empty">Not provided</span>'}</p>
+          <p><strong>Primary modality:</strong> ${modality ? esc(modality) : '<span class="empty">Not provided</span>'}</p>
+          <p><strong>Learning experience:</strong> ${experience ? esc(experience) : '<span class="empty">Not provided</span>'}</p>
+          ${timepoint ? `<p><strong>Typical point considered:</strong> ${esc(timepoint)}</p>` : ''}
+        </div>
+      </div>
+      <div class="summary-section">
+        <h3>Strengths to preserve</h3>
+        ${list(allStrengths)}
+      </div>
+      <div class="summary-section">
+        <h3>Conditions to examine or improve</h3>
+        ${list(allConditions)}
+      </div>
+      <div class="summary-section">
+        <h3>Inventory details and notes</h3>
+        ${strengthBlocks || '<p class="empty">No selections or notes entered yet.</p>'}
+      </div>
+      <div class="summary-section">
+        <h3>Potential Blueprint focus</h3>
+        <p><strong>One ongoing teaching practice I may want to strengthen:</strong></p>
+        <p>${potential ? esc(potential) : '<span class="empty">Not provided</span>'}</p>
+        <p><strong>This practice could help learners by:</strong></p>
+        <p>${benefit ? esc(benefit) : '<span class="empty">Not provided</span>'}</p>
+      </div>`;
+  }
+
+  document.querySelectorAll('[data-field], input[type="checkbox"][data-label]').forEach(el=>{
+    el.addEventListener('input',()=>{save(false);updateSummary();});
+    el.addEventListener('change',()=>{save(false);updateSummary();});
+  });
+
+  document.getElementById('backupBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='Ongoing_Teaching_Practices_Inventory_Backup.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    status.textContent='Backup downloaded.';
+  });
+
+  document.getElementById('restoreFile').addEventListener('change',function(){
+    const file=this.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=event=>{
+      try{
+        const data=JSON.parse(event.target.result);
+        applyData(data); save(false); status.textContent='Backup restored and saved in this browser.';
+      }catch(e){ status.textContent='The selected file could not be restored. Please choose a valid backup file.'; }
+    };
+    reader.readAsText(file); this.value='';
+  });
+
+  document.getElementById('printBtn').addEventListener('click',()=>{
+    save(false); updateSummary(); window.print();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click',()=>{
+    if(confirm('Clear all responses from this inventory? This cannot be undone.')){
+      document.querySelectorAll('[data-field]').forEach(el=>el.value='');
+      document.querySelectorAll('input[type="checkbox"][data-label]').forEach(el=>el.checked=false);
+      localStorage.removeItem(storageKey); updateSummary(); status.textContent='Responses cleared.';
+      document.getElementById('environment').focus();
+    }
+  });
+
+  try{applyData(JSON.parse(localStorage.getItem(storageKey)));}catch(e){updateSummary();}
+  updateSummary();
+})();
+</script>
+</body>
+</html>
